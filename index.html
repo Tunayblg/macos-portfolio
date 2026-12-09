@@ -722,7 +722,7 @@ const cmds={
  about:()=>say(ME.about),
  contact:()=>say(ME.email),
  
- neofetch:()=>say(`<span class=k>visitor@${ME.handle}</span>\nOS      ${ME.handle}.os\nKonum   ${ME.location}\nStack   React · Node.js · .NET`),
+ neofetch:()=>say(`<span class=k>visitor@${ME.handle}</span>\nOS      ${ME.handle}.os\nKonum   ${ME.location}\nStack   ${ME.chips.join(" · ")}`),
  clear:()=>out.innerHTML='',
  "sudo hire-me":()=>{say("Password: ********",'w');setTimeout(()=>{say("izin verildi.\n<span class=k>Ulaş: "+ME.email+"</span>");toast("İyi karar.")},600)}
 };
