@@ -4,7 +4,7 @@ A single-file personal portfolio that looks and feels like a macOS desktop. No b
 
 **English** · [Türkçe](README.tr.md)
 
-![Preview](docs/onizleme.jpg)
+![Preview](docs/screenshots/desktop.jpg)
 
 ## Features
 
@@ -15,11 +15,22 @@ A single-file personal portfolio that looks and feels like a macOS desktop. No b
 - **Projects:** A window per project with an auto-scrolling image gallery, plus a "Projelerim" window that lists them all
 - **Terminal:** Commands such as `help`, `ls`, `open <project>`, `neofetch` and `sudo hire-me`
 - **Games:** Snake, an endless runner and tic-tac-toe
-- **Settings:** Light/dark theme and four wallpapers
+- **Settings:** Light/dark theme, four wallpapers and a Turkish/English language switch
 - **Simple view:** Switch to a plain, classic web page with one click
 - **Mobile:** A home screen with folders on phones; works on tablets too
 
-> The interface text is in Turkish. Every string lives in `index.html`, so it is easy to translate.
+> The interface comes in Turkish and English. Visitors can switch in System Settings; the default follows the browser language.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Project window with gallery](docs/screenshots/project.jpg) | ![System Settings](docs/screenshots/settings.jpg) |
+| Project window with gallery | System Settings |
+| ![Games](docs/screenshots/games.jpg) | ![Terminal](docs/screenshots/terminal.jpg) |
+| Games | Terminal |
+
+<p align="center"><img src="docs/screenshots/mobile.jpg" alt="On a phone" width="260"><br>On a phone</p>
 
 ## Make it yours
 
@@ -40,6 +51,7 @@ All content comes from two configuration objects in `index.html`. You do not nee
 | `github` | Your GitHub username. The latest-commit widget and repo list are fetched from it |
 | `linkedin` | Your LinkedIn profile URL. Leave it empty to hide the LinkedIn icons |
 | `skills` | Skills table in the About window, as `["Title","Description"]` rows |
+| `en` | English versions of any of the fields above, shown when the visitor picks English |
 
 ### `PROJECTS`: your projects
 
@@ -55,7 +67,8 @@ All content comes from two configuration objects in `index.html`. You do not nee
   desc: "What the project does.",
   result: "<b>Live:</b> example.com",
   tags: ["React", "Node.js"],
-  links: [["Source code", "https://github.com/..."]]
+  links: [["Source code", "https://github.com/..."]],
+  en: { title: "...", desc: "..." }   // English overrides (optional)
 }
 ```
 

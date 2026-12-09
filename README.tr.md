@@ -4,7 +4,7 @@
 
 macOS masaüstü görünümünde, tek dosyalık kişisel portfolyo sitesi. Kurulum, derleme ya da kütüphane gerektirmez: `index.html` dosyasını düzenleyip herhangi bir statik barındırmaya yüklemen yeterli.
 
-![Önizleme](docs/onizleme.jpg)
+![Önizleme](docs/screenshots/desktop.jpg)
 
 ## Özellikler
 
@@ -15,9 +15,20 @@ macOS masaüstü görünümünde, tek dosyalık kişisel portfolyo sitesi. Kurul
 - **Projeler:** Her proje için ayrı pencere, otomatik kayan görsel galerisi ve tüm projeleri listeleyen "Projelerim" penceresi
 - **Terminal:** `help`, `ls`, `open <proje>`, `neofetch`, `sudo hire-me` gibi komutlar
 - **Oyunlar:** Yılan, Zıpla (sonsuz koşu) ve XOX
-- **Ayarlar:** Açık/koyu tema ve 4 duvar kağıdı
+- **Ayarlar:** Açık/koyu tema, 4 duvar kağıdı ve Türkçe/İngilizce dil seçimi
 - **Sade görünüm:** Tek tıkla klasik, sade bir web sayfasına geçiş
 - **Mobil:** Telefonda ana ekran ve klasör mantığıyla çalışır, tablet uyumludur
+
+## Ekran görüntüleri
+
+| | |
+|---|---|
+| ![Galerili proje penceresi](docs/screenshots/project.jpg) | ![Sistem Ayarları](docs/screenshots/settings.jpg) |
+| Galerili proje penceresi | Sistem Ayarları |
+| ![Oyunlar](docs/screenshots/games.jpg) | ![Terminal](docs/screenshots/terminal.jpg) |
+| Oyunlar | Terminal |
+
+<p align="center"><img src="docs/screenshots/mobile.jpg" alt="Telefonda" width="260"><br>Telefonda</p>
 
 ## Kendine uyarlama
 
@@ -38,6 +49,7 @@ Bütün içerik `index.html` içindeki iki ayar nesnesinden gelir. Başka bir ye
 | `github` | GitHub kullanıcı adın. Son commit widget'ı ve repo listesi buradan çekilir |
 | `linkedin` | LinkedIn profil adresin. Boş bırakırsan LinkedIn simgeleri gizlenir |
 | `skills` | Hakkımda'daki yetkinlik tablosu: `["Başlık","Açıklama"]` satırları |
+| `en` | Yukarıdaki alanların İngilizceleri. Ziyaretçi İngilizceyi seçince bunlar gösterilir |
 
 ### `PROJECTS`: projeler
 
@@ -53,7 +65,8 @@ Bütün içerik `index.html` içindeki iki ayar nesnesinden gelir. Başka bir ye
   desc: "Projenin açıklaması.",
   result: "<b>Yayında:</b> ornek.com",
   tags: ["React", "Node.js"],
-  links: [["Kaynak kod", "https://github.com/..."]]
+  links: [["Kaynak kod", "https://github.com/..."]],
+  en: { title: "...", desc: "..." }   // İngilizce karşılıklar (isteğe bağlı)
 }
 ```
 
