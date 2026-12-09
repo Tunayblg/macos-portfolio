@@ -384,26 +384,54 @@ const ME={
     ["Mobil","Flutter, Swift"],
     ["Araçlar","Git, Docker, Postman"],
     ["Yabancı dil","İngilizce"]
-  ]
+  ],
+  // English versions of the fields above (used when the visitor picks English)
+  en:{
+    name:"Your Name",
+    tagline:"Describe yourself in one sentence: what you work on and which technologies you use.",
+    about:"A short bio. The about command in the terminal prints this text.",
+    location:"City, Country",
+    story:{
+      headline:"Hi, I'm Your Name.",
+      paragraphs:[
+        "The first paragraph of the About window. Explain what you do and what you are into.",
+        "Second paragraph. Talk about the technologies you use and your highlights.",
+        "The third paragraph is optional. Add or remove as many paragraphs as you like."
+      ],
+      titles:["What I do","Technologies I use","What I have built"]
+    },
+    skills:[
+      ["Backend","Node.js, C# (.NET), REST API"],
+      ["Frontend","React, TypeScript, HTML, CSS"],
+      ["Databases","PostgreSQL, MongoDB"],
+      ["Mobile","Flutter, Swift"],
+      ["Tools","Git, Docker, Postman"],
+      ["Languages","English"]
+    ]
+  }
 };
 
 /* Projects: shown on the desktop, in the Projects folder and in the all-projects list.
    c: icon gradient colors, icon: an icon name from the I object,
    img: a single image, or shots: [[url, caption], ...] for a scrolling gallery. */
 const PROJECTS=[
- {id:"web",title:"Örnek Web Sitesi",meta:"Web sitesi · Yayında",c:["#34d399","#047857"],icon:"star",img:"img/ornek-site.svg",
+ {id:"web",en:{title:"Sample Website",meta:"Website · Live",desc:"Describe the project in two or three sentences: what problem it solves and how you built it.",result:"<b>Live:</b> example.com",links:[["Visit site","https://example.com"]]},
+  title:"Örnek Web Sitesi",meta:"Web sitesi · Yayında",c:["#34d399","#047857"],icon:"star",img:"img/ornek-site.svg",
   desc:"Projenin ne yaptığını iki üç cümleyle anlat. Hangi sorunu çözdüğünü ve nasıl kurduğunu yaz.",
   result:"<b>Yayında:</b> ornek.com",
   tags:["React","Node.js","PostgreSQL"],links:[["Siteye git","https://example.com"]]},
- {id:"mobile",title:"Mobil Uygulama",meta:"Açık kaynak · Flutter",c:["#5ac8fa","#0a84ff"],icon:"phone",shots:[["img/ornek-mobil-1.svg","Ana ekran"],["img/ornek-mobil-2.svg","Ayrıntı ekranı"],["img/ornek-mobil-3.svg","Ayarlar"]],
+ {id:"mobile",en:{title:"Mobile App",meta:"Open source · Flutter",desc:"A short description of the mobile app. List its main features here.",result:"Built with <b>Flutter</b>.",shots:[["img/ornek-mobil-1.svg","Home screen"],["img/ornek-mobil-2.svg","Detail screen"],["img/ornek-mobil-3.svg","Settings"]]},
+  title:"Mobil Uygulama",meta:"Açık kaynak · Flutter",c:["#5ac8fa","#0a84ff"],icon:"phone",shots:[["img/ornek-mobil-1.svg","Ana ekran"],["img/ornek-mobil-2.svg","Ayrıntı ekranı"],["img/ornek-mobil-3.svg","Ayarlar"]],
   desc:"Mobil uygulamanın kısa açıklaması. Öne çıkan özellikleri burada sırala.",
   result:"<b>Flutter</b> ile yazıldı.",
   tags:["Flutter","Dart"],links:[["Kaynak kod","https://github.com/octocat/Hello-World"]]},
- {id:"desktop",title:"Masaüstü Aracı",meta:"Açık kaynak · macOS",c:["#ff9f6a","#ff5e3a"],icon:"notch",
+ {id:"desktop",en:{title:"Desktop Tool",meta:"Open source · macOS",desc:"A short description of the desktop app.",result:"Built with <b>Swift</b>."},
+  title:"Masaüstü Aracı",meta:"Açık kaynak · macOS",c:["#ff9f6a","#ff5e3a"],icon:"notch",
   desc:"Masaüstü uygulamasının kısa açıklaması.",
   result:"<b>Swift</b> ile yazıldı.",
   tags:["Swift","macOS"],links:[["Kaynak kod","https://github.com/octocat/Hello-World"]]},
- {id:"api",title:"REST API",meta:"Backend · .NET",c:["#7be0a4","#1fa971"],icon:"db",
+ {id:"api",en:{title:"REST API",meta:"Backend · .NET",desc:"A short description of the backend project: architecture, database and documentation.",result:"<b>Layered architecture</b>, documented with Swagger."},
+  title:"REST API",meta:"Backend · .NET",c:["#7be0a4","#1fa971"],icon:"db",
   desc:"Arka uç projesinin kısa açıklaması: mimari, veritabanı ve belgeleme.",
   result:"<b>Katmanlı mimari</b>, Swagger ile belgelendi.",
   tags:["C#",".NET","SQL Server"],links:[["Kaynak kod","https://github.com/octocat/Hello-World"]]}
