@@ -1,8 +1,8 @@
-# Katkıda bulunma
+# Contributing
 
-Hata bildirimi, öneri ve pull request'ler memnuniyetle karşılanır.
+Bug reports, ideas and pull requests are welcome.
 
-- **Hata bildirirken:** Tarayıcıyı, ekran boyutunu ve hatayı nasıl tekrarlayabileceğimizi yaz. Mümkünse ekran görüntüsü ekle.
-- **Pull request açarken:** Değişikliği küçük ve tek bir konuya odaklı tut. Masaüstünde, tablette ve telefonda, açık ve koyu temada denediğini belirt.
-- **Kod stili:** Proje tek bir `index.html` dosyasından oluşur ve harici kütüphane kullanmaz. Yeni bir bağımlılık eklemek yerine sade JavaScript ve CSS tercih et.
-- **İçerik:** Kişisel bilgiler yalnızca `ME` ve `PROJECTS` nesnelerinde durmalı. Sayfanın başka bir yerine kişisel metin yazma.
+- **Reporting a bug:** Include your browser, screen size and the steps to reproduce it. A screenshot helps a lot.
+- **Opening a pull request:** Keep each change small and focused on one thing. Mention that you tested it on desktop, tablet and phone, in both light and dark themes.
+- **Code style:** The project is a single `index.html` file with no external libraries. Prefer plain JavaScript and CSS over adding a dependency.
+- **Content:** Personal details belong only in the `ME` and `PROJECTS` objects. Do not hard-code personal text anywhere else on the page.
