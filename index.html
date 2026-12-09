@@ -411,6 +411,128 @@ const PROJECTS=[
 
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* ---- language ---- */
+const LANG=store.get('lang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');
+const LOC=LANG==='en'?'en-US':LOC;
+document.documentElement.lang=LANG;
+// Optional English content: ME.en and each project's en object override the Turkish fields
+if(LANG==='en'){const{en,...rest}=ME;if(en){Object.assign(ME,en);if(en.story)ME.story={...rest.story,...en.story}}PROJECTS.forEach(p=>p.en&&Object.assign(p,p.en))}
+const EN={"Projeler":"Projects",
+"Hakkımda":"About",
+"Görünüm":"View",
+"Yardım":"Help",
+"Ayarlar":"Settings",
+"E-posta":"Email",
+"Mail":"Mail",
+"Sade görünüm":"Simple view",
+"Sade görünüme geç":"Switch to simple view",
+"Masaüstü görünümü":"Desktop view",
+"Hoş geldin":"Welcome",
+"Projelerim":"All projects",
+"Tüm projeler":"All projects",
+"Üzerinde çalıştığım projeler. Ayrıntı ve ekran görüntüleri için projeye tıklayabilirsin.":"Projects I have worked on. Click a project for details and screenshots.",
+"Ayrıntılar":"Details",
+"Yetkinlikler":"Skills",
+"İletişim":"Contact",
+"Bana şu adresten ulaşabilirsin:":"You can reach me at:",
+"E-posta gönder":"Send email",
+"Adresi kopyala":"Copy address",
+"Profil":"Profile",
+"Bağlantılarımı ve çalışmalarımı profilimde görebilirsin.":"You can find my network and work on my profile.",
+"Profili aç":"Open profile",
+"Açık kaynak projelerim ve katkılarım burada.":"My open source projects and contributions.",
+"Son projeler":"Recent projects",
+"Açıklama yok.":"No description.",
+"Repolarımın tamamını":"You can see all my repositories on",
+"GitHub profilimde":"my GitHub profile",
+"görebilirsin.":".",
+"GitHub profili":"GitHub profile",
+"Oyunlar":"Games",
+"GitHub · son commit":"GitHub · latest commit",
+"Yükleniyor…":"Loading…",
+"Son çalışmalarımı görmek için profilime göz atabilirsin.":"Take a look at my profile to see my latest work.",
+"Sistem Ayarları":"System Settings",
+"Sistem Ayarları…":"System Settings…",
+"Duvar kağıdı":"Wallpaper",
+"Dalgalar":"Waves",
+"Okyanus":"Ocean",
+"Gün batımı":"Sunset",
+"Uzay":"Space",
+"Açık":"Light",
+"Koyu":"Dark",
+"Dil":"Language",
+"Favoriler":"Favorites",
+"Bağlantılar":"Links",
+"Geri":"Back",
+"İleri":"Forward",
+"Önceki":"Previous",
+"Sonraki":"Next",
+"Çöp kutusu":"Trash",
+"Yılan":"Snake",
+"Zıpla":"Jump",
+"Skor":"Score",
+"En iyi":"Best",
+"Başlamak için tıkla":"Click to start",
+"Devam için tıkla":"Click to resume",
+"Devam etmek için tıkla":"Click to continue",
+"Duraklatıldı":"Paused",
+"Oyun bitti":"Game over",
+"Tekrar dene":"Try again",
+"Elmaları ye, uzadıkça zorlaşır. Duvara ya da kendine çarpma.":"Eat the apples; it gets harder as you grow. Don't hit the walls or yourself.",
+"Ok tuşları ya da WASD · telefonda kaydır":"Arrow keys or WASD · swipe on phones",
+"Robotu engellerin üstünden zıplat, gittikçe hızlanır.":"Jump the robot over obstacles; it keeps speeding up.",
+"Boşluk ya da yukarı ok · telefonda ekrana dokun":"Space or up arrow · tap on phones",
+"Sen":"You",
+"Bilgisayar":"Computer",
+"Sıra sende (✕)":"Your turn (✕)",
+"Bilgisayar düşünüyor…":"Computer is thinking…",
+"Kazandın! 🎉 Yeni tur için tıkla":"You won! 🎉 Click for a new round",
+"Bilgisayar kazandı. Yeni tur için tıkla":"The computer won. Click for a new round",
+"Berabere. Yeni tur için tıkla":"Draw. Click for a new round",
+"Açık tema":"Light theme",
+"Koyu tema":"Dark theme",
+"Duvar kağıdını değiştir…":"Change wallpaper…",
+"Tüm pencereleri kapat":"Close all windows",
+"Terminali aç":"Open Terminal",
+"Gizli komut ipucu":"Secret command hint",
+"Aç":"Open",
+"Kapat":"Close",
+"Ortala":"Center",
+"Öne getir":"Bring to front",
+"Simgeleri yerine diz":"Clean up icons",
+"Çöp kutusuna at":"Move to Trash",
+"Çöp kutusunu boşalt":"Empty Trash",
+"Bu silinemez, iyi bir iş.":"This can't be deleted, it's good work.",
+"Çöpe attın, geri getirdim.":"You trashed it, I brought it back.",
+"Kopyası GitHub'da duruyor.":"There's a copy on GitHub anyway.",
+"Duygusal değeri var, dokunma.":"It has sentimental value, hands off.",
+"Çöp kutusu boş. Şimdilik.":"The Trash is empty. For now.",
+"Zaten boş. Hiçbir şey silinmedi.":"Already empty. Nothing was deleted.",
+"Terminalde sudo hire-me yazmayı dene.":"Try typing sudo hire-me in the Terminal.",
+"İyi karar.":"Good call.",
+"Kopyalandı":"Copied",
+"bugün":"today",
+"Siteye git":"Visit site",
+"Kaynak kod":"Source code",
+"Konum":"Location",
+"izin verildi.":"access granted.",
+"Ulaş:":"Contact:",
+"açılıyor...":"opening...",
+"bulunamadı:":"not found:",
+"komut yok:":"command not found:",
+"(help dene)":"(try help)"};
+const T=t=>LANG==='en'&&EN[t]||t;
+// Patterns for strings that contain numbers
+const ENRX=[[/^(\d+) proje$/,(m,n)=>n+(n==1?' project':' projects')],[/^(\d+) öğe$/,(m,n)=>n+(n==1?' item':' items')],[/^Skor: (\d+)$/,(m,n)=>'Score: '+n],
+ [/^(✓ |  )(.+) duvar kağıdı$/,(m,a,b)=>a+T(b)+' wallpaper'],[/^(✓ |  )(.+)$/,(m,a,b)=>EN[b]?a+EN[b]:m]];
+const tr2en=v=>{const t=v.trim();if(!t)return v;let o=EN[t];if(!o)for(const[rx,fn]of ENRX)if(rx.test(t)){o=t.replace(rx,fn);break}return o&&o!==t?v.replace(t,o):v};
+const ATTRS=['title','aria-label','data-name','placeholder','alt','data-title'];
+const tx=root=>{if(root.nodeType===3){const n=tr2en(root.nodeValue);if(n!==root.nodeValue)root.nodeValue=n;return}if(root.nodeType!==1)return;
+ if(root.closest&&root.closest('#tin'))return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const n=tr2en(x.nodeValue);if(n!==x.nodeValue)x.nodeValue=n}
+ [root,...root.querySelectorAll('*')].forEach(e=>ATTRS.forEach(a=>{const v=e.getAttribute&&e.getAttribute(a);if(v){const n=tr2en(v);if(n!==v)e.setAttribute(a,n)}}))};
+if(LANG==='en'){addEventListener('DOMContentLoaded',()=>{tx(document.body);new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')tx(m.target);else m.addedNodes.forEach(tx)})).observe(document.body,{childList:true,subtree:true,characterData:true})});}
 const I={
  monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
@@ -463,7 +585,7 @@ html+=win("allproj","Projelerim",`<div class="body ap" style="max-height:calc(10
 const skillHtml=`<div class="sk">${ME.skills.map(k=>`<b>${k[0]}</b><span>${k[1]}</span>`).join("")}</div>`;
 const storyHtml=`<div class="story"><h2>${ME.story.headline}</h2>${ME.story.paragraphs.map(p=>`<p>${p}</p>`).join("")}<p class="sig"><a href="https://github.com/${ME.github}" target="_blank" rel="noopener">GitHub</a>${ME.linkedin?` · <a href="${ME.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`:""} · <a role="button" tabindex="0" style="cursor:pointer" data-wopen="mail">${ME.email}</a></p></div>`;
 html+=win("about","Hakkımda",`<div class="body" style="max-height:calc(100dvh - 182px)">${storyHtml}<div class="sec">Yetkinlikler</div>${skillHtml}</div>`,[Math.max(16,(W-Math.min(680,W-32))/2),44,Math.min(680,W-32)]);
-html+=win("term","visitor — zsh",`<div class="body" id="tout"><div class="l">${ME.handle}.os 1.0 — <span class="w">help</span> yaz.</div></div><div class="body" style="padding-top:0;min-height:0"><span class="k">visitor@${ME.handle}</span> <span class="w">~ %</span> <input id="tin" autocomplete="off" spellcheck="false"></div>`,[Math.max(24,W/2-260),130,520],"term");
+html+=win("term","visitor — zsh",`<div class="body" id="tout"><div class="l">${ME.handle}.os 1.0 — ${LANG==="en"?"type <span class=w>help</span> to get started.":"<span class=w>help</span> yaz."}</div></div><div class="body" style="padding-top:0;min-height:0"><span class="k">visitor@${ME.handle}</span> <span class="w">~ %</span> <input id="tin" autocomplete="off" spellcheck="false"></div>`,[Math.max(24,W/2-260),130,520],"term");
 
 const grad={hello:["#8e8e93","#48484a"],about:["#ffb340","#ff8a00"],term:["#3a3a3c","#111"],gh:["#4a4a50","#1c1c1e"],mail:["#5ac8fa","#0a84ff"],li:["#3b8cf0","#0b4fb3"]};
 const items={
@@ -519,7 +641,7 @@ setTheme(store.get("theme")||(matchMedia("(prefers-color-scheme: dark)").matches
 $('#themeBtn').onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
 const setView=c=>{document.body.classList.toggle("classic",c);scrollTo(0,0)};
 setView(false);
-const tick=()=>{const d=new Date();$('#clock').textContent=d.toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'short'})+"  "+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,1000);
+const tick=()=>{const d=new Date();$('#clock').textContent=d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})+"  "+d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,1000);
 
 /* ---- window behaviour ---- */
 let z=100;
@@ -732,13 +854,13 @@ const cmds={
  about:()=>say(ME.about),
  contact:()=>say(ME.email),
  
- neofetch:()=>say(`<span class=k>visitor@${ME.handle}</span>\nOS      ${ME.handle}.os\nKonum   ${ME.location}\nStack   ${ME.chips.join(" · ")}`),
+ neofetch:()=>say(`<span class=k>visitor@${ME.handle}</span>\nOS      ${ME.handle}.os\n${T('Konum').padEnd(8)}${ME.location}\nStack   ${ME.chips.join(" · ")}`),
  clear:()=>out.innerHTML='',
- "sudo hire-me":()=>{say("Password: ********",'w');setTimeout(()=>{say("izin verildi.\n<span class=k>Ulaş: "+ME.email+"</span>");toast("İyi karar.")},600)}
+ "sudo hire-me":()=>{say("Password: ********",'w');setTimeout(()=>{say(T("izin verildi.")+"\n<span class=k>"+T("Ulaş:")+" "+ME.email+"</span>");toast("İyi karar.")},600)}
 };
 inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=inp.value.trim();inp.value='';say('<span class=k>%</span> '+v,'w');
- if(v.startsWith('open ')){const n=v.slice(5).toLowerCase().replace(/\s|-/g,'');const m=PROJECTS.find(p=>p.id===n||p.title.toLowerCase().replace(/\s|-/g,'')===n);m?(open(m.id),say('açılıyor...')):say('bulunamadı: '+n)}
- else if(cmds[v])cmds[v]();else if(v)say('komut yok: '+v+' (help dene)')});
+ if(v.startsWith('open ')){const n=v.slice(5).toLowerCase().replace(/\s|-/g,'');const m=PROJECTS.find(p=>p.id===n||p.title.toLowerCase().replace(/\s|-/g,'')===n);m?(open(m.id),say(T('açılıyor...'))):say(T('bulunamadı:')+' '+n)}
+ else if(cmds[v])cmds[v]();else if(v)say(T('komut yok:')+' '+v+' '+T('(help dene)'))});
 
 /* ---- image carousel ---- */
 const carGo=(g,d)=>g.scrollBy({left:d*g.clientWidth,behavior:'smooth'});
@@ -784,8 +906,8 @@ const ghGet=url=>{const k="gh:"+url;let c=null;try{c=JSON.parse(localStorage.get
 /* ---- widgets ---- */
 document.addEventListener('click',e=>{const w=e.target.closest('[data-wopen]');if(w){e.preventDefault();open(w.dataset.wopen)}});
 const wtick=()=>{const d=new Date();
- $('.cd1').textContent=d.toLocaleDateString('tr-TR',{weekday:'long'});$('.cd2').textContent=d.getDate();$('.cd3').textContent=d.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
- $('.dgt').textContent=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});const h=d.getHours()%12,m=d.getMinutes(),sc=d.getSeconds();$('#hh').setAttribute('transform',`rotate(${h*30+m/2} 50 50)`);$('#mh').setAttribute('transform',`rotate(${m*6+sc/10} 50 50)`);$('#sh2').setAttribute('transform',`rotate(${sc*6} 50 50)`);
+ $('.cd1').textContent=d.toLocaleDateString(LOC,{weekday:'long'});$('.cd2').textContent=d.getDate();$('.cd3').textContent=d.toLocaleDateString(LOC,{month:'long',year:'numeric'});
+ $('.dgt').textContent=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});const h=d.getHours()%12,m=d.getMinutes(),sc=d.getSeconds();$('#hh').setAttribute('transform',`rotate(${h*30+m/2} 50 50)`);$('#mh').setAttribute('transform',`rotate(${m*6+sc/10} 50 50)`);$('#sh2').setAttribute('transform',`rotate(${sc*6} 50 50)`);
 };
 wtick();setInterval(wtick,1000);
 if(ME.github)ghGet(`https://api.github.com/users/${ME.github}/events/public?per_page=30`).then(ev=>{
@@ -797,7 +919,7 @@ if(ME.github)ghGet(`https://api.github.com/users/${ME.github}/events/public?per_
 
 /* ---- GitHub live data ---- */
 const LC={Go:"#00ADD8",Swift:"#F05138","C#":"#178600",Python:"#3572A5",Dart:"#00B4AB",JavaScript:"#f1e05a",TypeScript:"#3178c6",HTML:"#e34c26",CSS:"#663399",Java:"#b07219",Kotlin:"#A97BFF"};
-const ago=t=>{const d=(Date.now()-new Date(t))/864e5,rf=new Intl.RelativeTimeFormat('tr',{numeric:'auto'});return d<1?'bugün':d<30?rf.format(-Math.round(d),'day'):d<365?rf.format(-Math.round(d/30),'month'):rf.format(-Math.round(d/365),'year')};
+const ago=t=>{const d=(Date.now()-new Date(t))/864e5,rf=new Intl.RelativeTimeFormat(LANG,{numeric:'auto'});return d<1?'bugün':d<30?rf.format(-Math.round(d),'day'):d<365?rf.format(-Math.round(d/30),'month'):rf.format(-Math.round(d/365),'year')};
 const repoRow=r=>`<a class="rc" href="${r.html_url}" target="_blank" rel="noopener"><b>${r.name}</b><p>${r.description||"Açıklama yok."}</p><div class="rm">${r.language?`<span><i style="background:${LC[r.language]||"var(--dim)"}"></i>${r.language}</span>`:""}<span>★ ${r.stargazers_count}</span><span>${ago(r.pushed_at)}</span></div></a>`;
 if(ME.github)ghGet(`https://api.github.com/users/${ME.github}/repos?sort=pushed&per_page=12`).then(rs=>{
  const list=rs.filter(r=>!r.fork);
