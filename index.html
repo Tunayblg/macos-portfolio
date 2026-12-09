@@ -363,6 +363,7 @@ const ME={
     ],
   },
   email:"merhaba@ornek.com",
+  handle:"portfolio",
   github:"octocat",
   linkedin:"https://www.linkedin.com/in/kullanici-adi/",
   skills:[
@@ -452,7 +453,7 @@ html+=win("allproj","Projelerim",`<div class="body ap" style="max-height:calc(10
 const skillHtml=`<div class="sk">${ME.skills.map(k=>`<b>${k[0]}</b><span>${k[1]}</span>`).join("")}</div>`;
 const storyHtml=`<div class="story"><h2>${ME.story.headline}</h2>${ME.story.paragraphs.map(p=>`<p>${p}</p>`).join("")}<p class="sig"><a href="https://github.com/${ME.github}" target="_blank" rel="noopener">GitHub</a>${ME.linkedin?` · <a href="${ME.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`:""} · <a role="button" tabindex="0" style="cursor:pointer" data-wopen="mail">${ME.email}</a></p></div>`;
 html+=win("about","Hakkımda",`<div class="body" style="max-height:calc(100dvh - 182px)">${storyHtml}<div class="sec">Yetkinlikler</div>${skillHtml}</div>`,[Math.max(16,(W-Math.min(680,W-32))/2),44,Math.min(680,W-32)]);
-html+=win("term","visitor — zsh",`<div class="body" id="tout"><div class="l">portfolio.os 1.0 — <span class="w">help</span> yaz.</div></div><div class="body" style="padding-top:0;min-height:0"><span class="k">visitor@portfolio</span> <span class="w">~ %</span> <input id="tin" autocomplete="off" spellcheck="false"></div>`,[Math.max(24,W/2-260),130,520],"term");
+html+=win("term","visitor — zsh",`<div class="body" id="tout"><div class="l">${ME.handle}.os 1.0 — <span class="w">help</span> yaz.</div></div><div class="body" style="padding-top:0;min-height:0"><span class="k">visitor@${ME.handle}</span> <span class="w">~ %</span> <input id="tin" autocomplete="off" spellcheck="false"></div>`,[Math.max(24,W/2-260),130,520],"term");
 
 const grad={hello:["#8e8e93","#48484a"],about:["#ffb340","#ff8a00"],term:["#3a3a3c","#111"],gh:["#4a4a50","#1c1c1e"],mail:["#5ac8fa","#0a84ff"],li:["#3b8cf0","#0b4fb3"]};
 const items={
@@ -721,7 +722,7 @@ const cmds={
  about:()=>say(ME.about),
  contact:()=>say(ME.email),
  
- neofetch:()=>say(`<span class=k>visitor@portfolio</span>\nOS      portfolio.os\nKonum   ${ME.location}\nStack   React · Node.js · .NET`),
+ neofetch:()=>say(`<span class=k>visitor@${ME.handle}</span>\nOS      ${ME.handle}.os\nKonum   ${ME.location}\nStack   React · Node.js · .NET`),
  clear:()=>out.innerHTML='',
  "sudo hire-me":()=>{say("Password: ********",'w');setTimeout(()=>{say("izin verildi.\n<span class=k>Ulaş: "+ME.email+"</span>");toast("İyi karar.")},600)}
 };
