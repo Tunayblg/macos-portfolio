@@ -103,14 +103,6 @@ h1,h2{font-weight:700;letter-spacing:-.022em;color:var(--tx)}
 @media(max-width:700px){.board.r{right:auto;left:22px;top:350px}}
 .sec{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--tx);opacity:.85;margin:30px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
 /* deneyim / eğitim kartları */
-.xp{padding:22px 0;border-bottom:1px solid var(--line)}
-.xh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
-.xh b{font-size:17px;font-weight:650;color:var(--tx);letter-spacing:-.01em}
-.xd{font-size:12.5px;color:var(--mute);white-space:nowrap;background:var(--btn);padding:3px 11px;border-radius:20px;font-variant-numeric:tabular-nums}
-.xo{font-size:14.5px;color:var(--blue);margin-top:4px;font-weight:500}
-.xp ul{margin:14px 0 0;padding-left:22px}
-.xp li{font-size:15px;line-height:1.7;color:var(--mute);margin:6px 0;padding-left:4px}
-.xp li::marker{color:var(--blue)}
 .sk{display:grid;grid-template-columns:128px 1fr;gap:10px 20px;padding:16px 0 4px;font-size:15px;line-height:1.55}
 .sk b{color:var(--tx);font-weight:600}
 .sk span{color:var(--mute)}
@@ -372,8 +364,6 @@ const ME={
   email:"merhaba@ornek.com",
   github:"octocat",
   linkedin:"https://www.linkedin.com/in/kullanici-adi/",
-  education:[],
-  experience:[],
   skills:[
     ["Backend","Node.js, C# (.NET), REST API"],
     ["Frontend","React, TypeScript, HTML, CSS"],
@@ -458,16 +448,12 @@ PROJECTS.forEach((p,i)=>{
  html+=win(p.id,p.title,`<div class="body" style="max-height:calc(100dvh - 250px)"><div class="meta">${p.meta}</div><h2>${p.title}</h2>${p.img?`<img src="${p.img}" alt="${p.title}" style="display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin:6px 0 14px;box-shadow:0 0 0 .5px var(--line),0 8px 24px -10px rgba(0,0,0,.5)">`:""}${p.desc}<div class="res">${p.result}</div>${gal(p)}${p.extra||""}<div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div class="btns">${p.links.map((l,j)=>`<a class="btn ${j?'':'p'}" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div></div>`,[Math.max(24,W/2-(p.shots?290:230))+(i%4)*34,70+(i%4)*30,p.shots?580:430]);
 });
 html+=win("allproj","Projelerim",`<div class="body ap" style="max-height:calc(100dvh - 182px)"><div class="meta">${PROJECTS.length} proje</div><h2>Projelerim</h2><p class="lead">Üzerinde çalıştığım projeler. Ayrıntı ve ekran görüntüleri için projeye tıklayabilirsin.</p>${PROJECTS.map(p=>`<article class="apr"><div class="api" style="--c1:${p.c[0]};--c2:${p.c[1]}">${svg(p.icon)}</div><div class="apb"><div class="aph"><h3>${p.title}</h3><span class="apm">${p.meta}</span></div><p>${p.desc}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div class="btns"><button class="btn p" data-wopen="${p.id}">Ayrıntılar</button>${p.links.map(l=>`<a class="btn" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div></div></article>`).join("")}</div>`,[Math.max(16,(W-Math.min(700,W-32))/2),56,Math.min(700,W-32)]);
-const bullets=n=>n?`<ul>${n.split(/\.\s+(?=[A-ZÇĞİÖŞÜ])/).map(x=>`<li>${x.replace(/\.$/,"")}</li>`).join("")}</ul>`:"";
-const xCard=(t,d,o,n)=>`<div class="xp"><div class="xh"><b>${t}</b>${d?`<span class="xd">${d}</span>`:""}</div>${o?`<div class="xo">${o}</div>`:""}${bullets(n)}</div>`;
-const eduHtml=ME.education.map(e=>xCard(e.school,e.period,e.degree,e.note)).join("");
 const skillHtml=`<div class="sk">${ME.skills.map(k=>`<b>${k[0]}</b><span>${k[1]}</span>`).join("")}</div>`;
-const expHtml=ME.experience.map(e=>xCard(e.role,e.period,e.org,e.note)).join("");
 const storyHtml=`<div class="story"><h2>${ME.story.headline}</h2>${ME.story.paragraphs.map(p=>`<p>${p}</p>`).join("")}<p class="sig"><a href="https://github.com/${ME.github}" target="_blank" rel="noopener">GitHub</a>${ME.linkedin?` · <a href="${ME.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`:""} · <a role="button" tabindex="0" style="cursor:pointer" data-wopen="mail">${ME.email}</a></p></div>`;
 html+=win("about","Hakkımda",`<div class="body" style="max-height:calc(100dvh - 182px)">${storyHtml}<div class="sec">Yetkinlikler</div>${skillHtml}</div>`,[Math.max(16,(W-Math.min(680,W-32))/2),44,Math.min(680,W-32)]);
 html+=win("term","visitor — zsh",`<div class="body" id="tout"><div class="l">portfolio.os 1.0 — <span class="w">help</span> yaz.</div></div><div class="body" style="padding-top:0;min-height:0"><span class="k">visitor@portfolio</span> <span class="w">~ %</span> <input id="tin" autocomplete="off" spellcheck="false"></div>`,[Math.max(24,W/2-260),130,520],"term");
 
-const grad={hello:["#8e8e93","#48484a"],about:["#ffb340","#ff8a00"],term:["#3a3a3c","#111"],gh:["#4a4a50","#1c1c1e"],cv:["#ff7a70","#e0352b"],mail:["#5ac8fa","#0a84ff"],li:["#3b8cf0","#0b4fb3"]};
+const grad={hello:["#8e8e93","#48484a"],about:["#ffb340","#ff8a00"],term:["#3a3a3c","#111"],gh:["#4a4a50","#1c1c1e"],mail:["#5ac8fa","#0a84ff"],li:["#3b8cf0","#0b4fb3"]};
 const items={
  about:[{id:"allproj",name:"Projelerim",icon:"list",g:["#8b9dff","#4f46e5"]},{id:"about",name:"Hakkımda",icon:"file",g:grad.about},{id:"mail",name:"E-posta",icon:"mail",g:grad.mail,href:"mailto:"+ME.email},...(ME.linkedin?[{id:"li",name:"LinkedIn",icon:"link",g:grad.li}]:[]),{id:"ghp",name:"GitHub profili",icon:"git",g:grad.gh,href:ghUrl,ext:1}],
  projects:[...PROJECTS.map(p=>({id:p.id,name:p.title,icon:p.icon,g:p.c}))],
@@ -480,7 +466,7 @@ const board=(cls,title,list)=>`<section class="board ${cls}"><div class="bt">${t
 const fold=(id,title,list)=>`<div class="fold" data-fold="${id}"><div class="fp">${list.slice(0,9).map(it=>`<i style="--c1:${it.g[0]};--c2:${it.g[1]}"></i>`).join("")}</div><span>${title}</span></div>`;
 const linkWin=(id,title,meta,text,shown,btns,i)=>win(id,title,`<div class="body"><div class="meta">${meta}</div><h2>${title}</h2>${text}<div class="res" style="font-family:var(--mono);font-size:12.5px;word-break:break-all">${shown}</div><div class="btns">${btns}</div></div>`,[Math.max(24,W/2-200)+i*30,120+i*30,400]);
 html+=linkWin("mail","E-posta","İletişim","Bana şu adresten ulaşabilirsin:",ME.email,`<a class="btn p" href="mailto:${ME.email}">E-posta gönder</a><button class="btn" data-copy="${ME.email}">Adresi kopyala</button>`,0);
-html+=linkWin("li","LinkedIn","Profil","Deneyimlerimi ve bağlantılarımı profilimde görebilirsin.",ME.linkedin||"linkedin.com/in/…",`<a class="btn p" href="${liUrl}" target="_blank" rel="noopener">Profili aç</a>`,1);
+html+=linkWin("li","LinkedIn","Profil","Bağlantılarımı ve çalışmalarımı profilimde görebilirsin.",ME.linkedin||"linkedin.com/in/…",`<a class="btn p" href="${liUrl}" target="_blank" rel="noopener">Profili aç</a>`,1);
 html+=win("ghp","GitHub",`<div class="body" style="max-height:calc(100dvh - 182px)"><div class="meta">Profil</div><h2>GitHub</h2>Açık kaynak projelerim ve katkılarım burada.<div class="res" style="font-family:var(--mono);font-size:12.5px">${ME.github?"github.com/"+ME.github:""}</div><div class="btns"><a class="btn p" href="${ghUrl}" target="_blank" rel="noopener">Profili aç</a></div><div class="sec">Son projeler</div><div id="repos2" class="rgrid one">${ME.github?"Yükleniyor…":""}</div></div>`,[Math.max(24,W/2-230)+60,100,470]);
 html+=`<div id="icons">${grid([...items.projects,...items.about,items.gfolder])}</div>`;
 html+=`<div id="widgets">
@@ -574,7 +560,7 @@ dock.addEventListener('mouseleave',()=>$$('#dock .d').forEach(d=>{d.style.transf
 /* ---- panolar & menü çubuğu ---- */
 const allItems=[...items.about,...items.projects,...items.games,items.gfolder];
 const act=v=>open(v);
-document.addEventListener('click',e=>{const w=e.target.closest('[data-win]');if(w){e.preventDefault();if(document.body.classList.contains('classic')){const h=[...$$('#classic h3')].find(x=>x.textContent.startsWith('Deneyim'));h&&h.scrollIntoView({behavior:'smooth'})}else open(w.dataset.win);return}const c=e.target.closest('[data-copy]');if(c){try{navigator.clipboard.writeText(c.dataset.copy)}catch(x){}toast('Kopyalandı')}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c){try{navigator.clipboard.writeText(c.dataset.copy)}catch(x){}toast('Kopyalandı')}});
 let dragged=false;
 $('#desk').addEventListener('click',e=>{const fo=e.target.closest('.fold');if(fo){open(fo.dataset.fold);return}const it=e.target.closest('.it');if(!it||dragged)return;const o=allItems.find(x=>x.id===it.dataset.id);if(!o)return;
  open(o.id)});
