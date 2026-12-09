@@ -369,6 +369,8 @@ const ME={
       "İkinci paragraf. Kullandığın teknolojilerden ve öne çıkan işlerinden bahsedebilirsin.",
       "Üçüncü paragraf isteğe bağlı. İstediğin kadar paragraf ekleyip çıkarabilirsin."
     ],
+    // Sade görünümde paragrafların üstünde çıkan başlıklar
+    titles:["Ne yapıyorum","Kullandığım teknolojiler","Geliştirdiklerim"],
   },
   email:"merhaba@ornek.com",
   handle:"portfolio",
@@ -504,7 +506,7 @@ $('#dock').innerHTML=dockApps.map(a=>`<div class="d app" data-open="${a[0]}" dat
 $('#classic').innerHTML=`<nav class="snav"><b>${ME.name}</b><span><a href="#" data-go="sp">Projeler</a><a href="#" data-go="sa">Hakkımda</a><a href="#" data-go="sc">İletişim</a><button class="btn" data-view="0">Masaüstü görünümü</button></span></nav>
 <header class="shero"><h1>${ME.name}</h1><div class="srole">${ME.role} · ${ME.location}</div><p>${ME.tagline}</p>${cta}</header>
 <section id="sp"><h3>Projeler</h3>${PROJECTS.map(p=>`<div class="sproj"><div class="sph"><h2>${p.title}</h2><span>${p.meta}</span></div><p>${p.desc}</p><div class="sres">${p.result}</div><div class="sfoot"><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div class="slinks">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div></div></div>`).join("")}</section>
-<section id="sa"><h3>Hakkımda</h3><div class="sab">${ME.story.paragraphs.map((p,i)=>`<div class="sabi"><h4>${["Staj deneyimi","Kullandığım teknolojiler","Geliştirdiklerim"][i]||""}</h4><p class="stx">${p}</p></div>`).join("")}</div></section>
+<section id="sa"><h3>Hakkımda</h3><div class="sab">${ME.story.paragraphs.map((p,i)=>`<div class="sabi"><h4>${(ME.story.titles||[])[i]||""}</h4><p class="stx">${p}</p></div>`).join("")}</div></section>
 <section id="sk"><h3>Yetkinlikler</h3>${skillHtml}</section>
 <section id="sc"><h3>İletişim</h3><div class="scont"><a href="mailto:${ME.email}">${ME.email}</a><a href="${ghUrl}" target="_blank" rel="noopener">GitHub ↗</a>${ME.linkedin?`<a href="${liUrl}" target="_blank" rel="noopener">LinkedIn ↗</a>`:""}</div></section>
 <footer class="sft">© ${new Date().getFullYear()} ${ME.name}</footer>`;
