@@ -226,6 +226,7 @@ h1,h2{font-weight:700;letter-spacing:-.022em;color:var(--tx)}
 [data-theme=light] .wpt{background:linear-gradient(170deg,transparent 40%,var(--lc) 41% 58%,transparent 59%),linear-gradient(175deg,transparent 60%,var(--lb) 61%),linear-gradient(160deg,var(--la),var(--la))}
 .wpb.on .wpt{box-shadow:0 0 0 3px #0a84ff}
 .seg{display:inline-flex;background:rgba(127,127,140,.14);border-radius:8px;padding:2px}
+.sets .seg+h3{margin-top:22px}
 .seg button{border:0;background:none;color:var(--tx);font:inherit;font-size:13px;padding:6px 20px;border-radius:6px;cursor:pointer}.seg button.on{background:var(--btn);box-shadow:0 1px 3px rgba(0,0,0,.2)}
 #wall rect,#wall path{transition:fill .6s}
 /* all-projects list */
@@ -414,7 +415,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 /* ---- language ---- */
 const LANG=store.get('lang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');
-const LOC=LANG==='en'?'en-US':LOC;
+const LOC=LANG==='en'?'en-US':'tr-TR';
 document.documentElement.lang=LANG;
 // Optional English content: ME.en and each project's en object override the Turkish fields
 if(LANG==='en'){const{en,...rest}=ME;if(en){Object.assign(ME,en);if(en.story)ME.story={...rest.story,...en.story}}PROJECTS.forEach(p=>p.en&&Object.assign(p,p.en))}
@@ -613,7 +614,7 @@ const FOLD={"f-projects":["Projeler",items.projects],"f-games":["Oyunlar",items.
 const fpane=id=>{const[t,l]=FOLD[id];return `<div class="ftool"><div class="fnav"><button data-nav="-1" title="Geri">${svg('chevl')}</button><button data-nav="1" title="İleri">${svg('chevr')}</button></div><b>${t}</b><div class="fvw"><span class="on">${svg('grid')}</span><span>${svg('list')}</span></div></div><div class="bg fg">${grid(l)}</div><div class="fst">${l.length} öğe</div>`};
 const finder=id=>`<div class="fnd"><aside><div class="fsh">Favoriler</div>${Object.entries(FOLD).map(([k,[t]])=>`<div class="fsi${k===id?' on':''}" data-go="${k}">${svg('folder')}${t}</div>`).join("")}<div class="fsh">Bağlantılar</div><div class="fsi" data-wopen="ghp">${svg('git')}GitHub</div><div class="fsi" data-wopen="li">${svg('link')}LinkedIn</div><div class="fsi" data-wopen="mail">${svg('mail')}E-posta</div></aside><section>${fpane(id)}</section></div>`;
 const WPS=[["waves","Dalgalar",["#3b1f74","#b8336f","#2b46b8"],["#c6d2ff","#f6b3cf","#9fb7ff"]],["ocean","Okyanus",["#06324a","#0f8a8a","#1d5fb8"],["#bfe9ff","#9fe3d6","#a9c8ff"]],["sunset","Gün batımı",["#5a1a3a","#e0642a","#9b2f6b"],["#ffd7b8","#ffb0a0","#f7c6e0"]],["space","Uzay",["#05060f","#05060f","#05060f"],["#05060f","#05060f","#05060f"]]];
-html+=win("settings","Sistem Ayarları",`<div class="body sets"><h3>Duvar kağıdı</h3><div class="wps">${WPS.map(([k,n,d,l])=>`<button class="wpb" data-wp="${k}"><span class="wpt" style="--a:${d[0]};--b:${d[1]};--c:${d[2]};--la:${l[0]};--lb:${l[1]};--lc:${l[2]}"></span>${n}</button>`).join("")}</div><h3>Görünüm</h3><div class="seg"><button data-th="light">Açık</button><button data-th="dark">Koyu</button></div></div>`,[W/2-250,90,500]);
+html+=win("settings","Sistem Ayarları",`<div class="body sets"><h3>Duvar kağıdı</h3><div class="wps">${WPS.map(([k,n,d,l])=>`<button class="wpb" data-wp="${k}"><span class="wpt" style="--a:${d[0]};--b:${d[1]};--c:${d[2]};--la:${l[0]};--lb:${l[1]};--lc:${l[2]}"></span>${n}</button>`).join("")}</div><h3>Görünüm</h3><div class="seg"><button data-th="light">Açık</button><button data-th="dark">Koyu</button></div><h3>Dil</h3><div class="seg"><button data-lang="tr">Türkçe</button><button data-lang="en">English</button></div></div>`,[W/2-250,90,500]);
 html+=win("f-about","Hakkımda",finder("f-about"),[W/2-380,90,760],"finder");
 html+=win("f-games","Oyunlar",finder("f-games"),[W/2-380,100,760],"finder");
 html+=win("snake","Yılan",`<div class="body game"><div class="gbar"><span>Skor <b id="snks">0</b></span><span>En iyi <b id="snkb">0</b></span></div><div class="gw" id="snkw"><canvas id="snkc" width="468" height="468"></canvas><div class="gov" id="snko"></div></div><div class="ghint">Elmaları ye, uzadıkça zorlaşır. Duvara ya da kendine çarpma.<br>Ok tuşları ya da WASD · telefonda kaydır</div></div>`,[W/2-260,56,520]);
@@ -888,6 +889,10 @@ const syncTh=()=>$$('.seg [data-th]').forEach(b=>b.classList.toggle('on',b.datas
 setWp(store.get('wp')||'waves');syncTh();
 document.addEventListener('click',e=>{const b=e.target.closest('.wpb');if(b)setWp(b.dataset.wp);const t=e.target.closest('[data-th]');if(t){setTheme(t.dataset.th);syncTh()}});
 new MutationObserver(syncTh).observe(root,{attributes:true,attributeFilter:['data-theme']});
+$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+// switching language re-renders the page and reopens Settings
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===LANG)return;store.set('lang',b.dataset.lang);store.set('reopen','settings');location.reload()});
+if(store.get('reopen')){const id=store.get('reopen');store.set('reopen','');setTimeout(()=>open(id),50)}
 
 /* ---- Finder navigation ---- */
 const fgo=(w,id,push=true)=>{if(push){w._h=(w._h||[w.id]).slice(0,(w._i||0)+1);w._h.push(id);w._i=w._h.length-1}
