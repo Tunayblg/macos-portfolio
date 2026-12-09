@@ -1,89 +1,93 @@
 # macOS Portfolio
 
-macOS masaüstü görünümünde, tek dosyalık kişisel portfolyo sitesi. Kurulum, derleme ya da kütüphane gerektirmez: `index.html` dosyasını düzenleyip herhangi bir statik barındırmaya yüklemen yeterli.
+A single-file personal portfolio that looks and feels like a macOS desktop. No build step, no dependencies: edit `index.html` and upload it to any static host.
 
-![Önizleme](docs/onizleme.jpg)
+**English** · [Türkçe](README.tr.md)
 
-## Özellikler
+![Preview](docs/onizleme.jpg)
 
-- **Masaüstü:** Sürüklenebilir simgeler, seçim kutusu, sağ tık menüleri, Dock ve menü çubuğu
-- **Pencereler:** Taşınabilir, büyütülebilir (yeşil düğme ya da başlığa çift tıklama) pencereler
-- **Finder:** Kenar çubuklu, geri/ileri gezinmeli Projeler, Hakkımda ve Oyunlar klasörleri
-- **Widget'lar:** Profil, takvim, analog saat ve GitHub'daki son commit
-- **Projeler:** Her proje için ayrı pencere, otomatik kayan görsel galerisi ve tüm projeleri listeleyen "Projelerim" penceresi
-- **Terminal:** `help`, `ls`, `open <proje>`, `neofetch`, `sudo hire-me` gibi komutlar
-- **Oyunlar:** Yılan, Zıpla (sonsuz koşu) ve XOX
-- **Ayarlar:** Açık/koyu tema ve 4 duvar kağıdı
-- **Sade görünüm:** Tek tıkla klasik, sade bir web sayfasına geçiş
-- **Mobil:** Telefonda ana ekran ve klasör mantığıyla çalışır, tablet uyumludur
+## Features
 
-## Kendine uyarlama
+- **Desktop:** Draggable icons, rubber-band selection, right-click menus, a Dock and a menu bar
+- **Windows:** Movable windows that can be maximized with the green button or by double-clicking the title bar
+- **Finder:** Projects, About and Games folders with a sidebar and back/forward navigation
+- **Widgets:** Profile, calendar, analog clock and your latest GitHub commit
+- **Projects:** A window per project with an auto-scrolling image gallery, plus a "Projelerim" window that lists them all
+- **Terminal:** Commands such as `help`, `ls`, `open <project>`, `neofetch` and `sudo hire-me`
+- **Games:** Snake, an endless runner and tic-tac-toe
+- **Settings:** Light/dark theme and four wallpapers
+- **Simple view:** Switch to a plain, classic web page with one click
+- **Mobile:** A home screen with folders on phones; works on tablets too
 
-Bütün içerik `index.html` içindeki iki ayar nesnesinden gelir. Başka bir yere dokunman gerekmez.
+> The interface text is in Turkish. Every string lives in `index.html`, so it is easy to translate.
 
-### `ME`: kişisel bilgiler
+## Make it yours
 
-| Alan | Açıklama |
+All content comes from two configuration objects in `index.html`. You do not need to touch anything else.
+
+### `ME`: personal details
+
+| Field | Description |
 |---|---|
-| `name`, `role` | Adın ve unvanın. Sayfa başlığında ve widget'larda görünür |
-| `tagline` | Karşılama widget'ındaki tek cümlelik tanıtım |
-| `about` | Terminaldeki `about` komutunun çıktısı |
-| `location` | Profil widget'ında görünen konum |
-| `chips` | Profil widget'ındaki ve `neofetch` çıktısındaki teknolojiler |
-| `story` | Hakkımda penceresi: `headline`, `paragraphs` ve sade görünümdeki `titles` |
-| `email` | E-posta penceresi ve iletişim bağlantıları |
-| `handle` | Terminaldeki bilgisayar adı (`visitor@handle`) |
-| `github` | GitHub kullanıcı adın. Son commit widget'ı ve repo listesi buradan çekilir |
-| `linkedin` | LinkedIn profil adresin. Boş bırakırsan LinkedIn simgeleri gizlenir |
-| `skills` | Hakkımda'daki yetkinlik tablosu: `["Başlık","Açıklama"]` satırları |
+| `name`, `role` | Your name and title. Shown in the page title and the widgets |
+| `tagline` | One-sentence introduction in the welcome widget |
+| `about` | Output of the `about` terminal command |
+| `location` | Location shown in the profile widget |
+| `chips` | Technologies shown in the profile widget and in `neofetch` |
+| `story` | The About window: `headline`, `paragraphs` and the simple-view `titles` |
+| `email` | Used by the Mail window and contact links |
+| `handle` | Host name in the terminal (`visitor@handle`) |
+| `github` | Your GitHub username. The latest-commit widget and repo list are fetched from it |
+| `linkedin` | Your LinkedIn profile URL. Leave it empty to hide the LinkedIn icons |
+| `skills` | Skills table in the About window, as `["Title","Description"]` rows |
 
-### `PROJECTS`: projeler
+### `PROJECTS`: your projects
 
 ```js
 {
-  id: "web",                          // benzersiz kısa ad (terminalde: open web)
-  title: "Örnek Web Sitesi",
-  meta: "Web sitesi · Yayında",       // başlığın üstündeki küçük yazı
-  c: ["#34d399", "#047857"],          // simge renkleri (degrade)
-  icon: "star",                       // I nesnesindeki simgelerden biri
-  img: "img/ornek-site.svg",          // tek görsel (isteğe bağlı)
-  shots: [["img/1.png", "Açıklama"]], // ya da kayan galeri (isteğe bağlı)
-  desc: "Projenin açıklaması.",
-  result: "<b>Yayında:</b> ornek.com",
+  id: "web",                          // unique short name (terminal: open web)
+  title: "Sample Website",
+  meta: "Website · Live",             // small label above the title
+  c: ["#34d399", "#047857"],          // icon gradient colors
+  icon: "star",                       // one of the icons in the I object
+  img: "img/ornek-site.svg",          // a single image (optional)
+  shots: [["img/1.png", "Caption"]],  // or an auto-scrolling gallery (optional)
+  desc: "What the project does.",
+  result: "<b>Live:</b> example.com",
   tags: ["React", "Node.js"],
-  links: [["Kaynak kod", "https://github.com/..."]]
+  links: [["Source code", "https://github.com/..."]]
 }
 ```
 
-Hazır simgeler: `star`, `phone`, `cube`, `notch`, `game`, `db`, `monitor`, `flask`, `file`, `term`, `git`, `link`, `mail`, `list`.
+Available icons: `star`, `phone`, `cube`, `notch`, `game`, `db`, `monitor`, `flask`, `file`, `term`, `git`, `link`, `mail`, `list`.
 
-Görsellerini `img` klasörüne koyup yollarını `img` ya da `shots` alanına yazman yeterli.
+Put your images in the `img` folder and reference them in `img` or `shots`.
 
-## Yayınlama (ücretsiz)
+## Deploy for free
 
 ### GitHub Pages
 
-1. Bu repoyu fork'la ya da "Use this template" ile kopyala.
-2. `index.html` içindeki `ME` ve `PROJECTS` nesnelerini düzenle.
-3. Repoda **Settings → Pages → Branch: `main`** seç ve kaydet.
-4. Birkaç dakika sonra site `https://kullanici-adi.github.io/repo-adi/` adresinde açılır.
+1. Fork this repository or click **Use this template**.
+2. Edit the `ME` and `PROJECTS` objects in `index.html`.
+3. Go to **Settings → Pages**, choose **Branch: `main`** and save.
+4. After a few minutes the site is live at `https://your-username.github.io/repo-name/`.
 
-Kendi alan adını kullanmak için Pages ayarlarındaki **Custom domain** kısmına adresini yaz ve alan adı firmanın DNS paneline GitHub'ın verdiği kayıtları ekle.
+To use your own domain, enter it under **Custom domain** in the Pages settings and add the DNS records GitHub shows you at your domain registrar.
 
-### Diğer seçenekler
+### Other hosts
 
-Site tamamen statik olduğu için Cloudflare Pages, Netlify ya da Vercel'e klasörü sürükleyip bırakarak da yayınlayabilirsin.
+The site is fully static, so you can also drag and drop the folder onto Cloudflare Pages, Netlify or Vercel.
 
-## Yerel olarak çalıştırma
+## Run locally
 
-Herhangi bir statik sunucu yeterli:
+Any static server works:
 
 ```bash
 npx serve .
-# ya da
+# or
 python -m http.server 8000
 ```
 
-## Lisans
+## License
 
-[MIT](LICENSE). Dilediğin gibi kullanabilir, değiştirebilir ve dağıtabilirsin.
+[MIT](LICENSE). Use, modify and share it however you like.
