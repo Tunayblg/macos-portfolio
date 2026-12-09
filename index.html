@@ -91,8 +91,8 @@ h1,h2{font-weight:700;letter-spacing:-.022em;color:var(--tx)}
 #dock .d:hover::before{opacity:1}
 #trash{background:var(--glass);color:var(--tx)!important}
 #trash.over{outline:2px solid #ff5f57}
-#toast{position:fixed;top:40px;right:16px;max-width:300px;background:var(--glass);backdrop-filter:blur(30px);color:var(--tx);padding:12px 16px;border-radius:14px;font-size:13px;transform:translateX(130%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:10000;box-shadow:var(--sh)}
-#toast.show{transform:none}
+#toast{position:fixed;top:40px;right:16px;max-width:300px;background:var(--glass);backdrop-filter:blur(30px);color:var(--tx);padding:12px 16px;border-radius:14px;font-size:13px;transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;z-index:10000;box-shadow:var(--sh)}
+#toast.show{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 /* menu dropdowns */
 #dd{position:fixed;top:30px;min-width:200px;padding:5px;background:var(--glass);backdrop-filter:blur(40px) saturate(1.8);-webkit-backdrop-filter:blur(40px) saturate(1.8);border-radius:10px;box-shadow:var(--sh);display:none;z-index:10001;font-size:13px}
 #dd.show{display:block}
