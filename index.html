@@ -550,7 +550,9 @@ const EN={"Projeler":"Projects",
 "açılıyor...":"opening...",
 "bulunamadı:":"not found:",
 "komut yok:":"command not found:",
-"(help dene)":"(try help)"};
+"(help dene)":"(try help)",
+"proje":"project",
+"hakkimda.txt":"about.txt"};
 const T=t=>LANG==='en'&&EN[t]||t;
 // Patterns for strings that contain numbers
 const ENRX=[[/^(\d+) proje$/,(m,n)=>n+(n==1?' project':' projects')],[/^(\d+) öğe$/,(m,n)=>n+(n==1?' item':' items')],[/^Skor: (\d+)$/,(m,n)=>'Score: '+n],
@@ -877,13 +879,13 @@ const DIRS={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a
 const out=$('#tout'),inp=$('#tin');
 const say=(t,c)=>{const d=document.createElement('div');d.className='l '+(c||'');d.innerHTML=t;out.appendChild(d);out.scrollTop=1e5};
 const cmds={
- help:()=>say("<span class=w>ls · projects · open &lt;proje&gt; · about · contact · neofetch · clear · sudo hire-me</span>"),
- ls:()=>say(PROJECTS.map(p=>p.id+"/").join("  ")+"  hakkimda.txt"),
+ help:()=>say("<span class=w>ls · projects · open &lt;"+T("proje")+"&gt; · about · contact · neofetch · clear · sudo hire-me</span>"),
+ ls:()=>say(PROJECTS.map(p=>p.id+"/").join("  ")+"  "+T("hakkimda.txt")),
  projects:()=>say(PROJECTS.map(p=>"• "+p.title+" — "+p.desc).join("\n")),
  about:()=>say(ME.about),
  contact:()=>say(ME.email),
  
- neofetch:()=>say(`<span class=k>visitor@${ME.handle}</span>\nOS      ${ME.handle}.os\n${T('Konum').padEnd(8)}${ME.location}\nStack   ${ME.chips.join(" · ")}`),
+ neofetch:()=>say(`<span class=k>visitor@${ME.handle}</span>\nOS       ${ME.handle}.os\n${(T('Konum')+' ').padEnd(9)}${ME.location}\nStack    ${ME.chips.join(" · ")}`),
  clear:()=>out.innerHTML='',
  "sudo hire-me":()=>{say("Password: ********",'w');setTimeout(()=>{say(T("izin verildi.")+"\n<span class=k>"+T("Ulaş:")+" "+ME.email+"</span>");toast("İyi karar.")},600)}
 };
