@@ -353,6 +353,7 @@ const ME={
   tagline:"Kendini tek cümleyle anlat: hangi alanda çalıştığını ve hangi teknolojileri kullandığını yaz.",
   about:"Kısa bir özgeçmiş. Terminalde about komutu bu metni gösterir.",
   location:"Şehir, Ülke",
+  chips:["React","Node.js",".NET"],
   story:{
     headline:"Merhaba, ben Ad.",
     paragraphs:[
@@ -470,7 +471,7 @@ html+=linkWin("li","LinkedIn","Profil","Bağlantılarımı ve çalışmalarımı
 html+=win("ghp","GitHub",`<div class="body" style="max-height:calc(100dvh - 182px)"><div class="meta">Profil</div><h2>GitHub</h2>Açık kaynak projelerim ve katkılarım burada.<div class="res" style="font-family:var(--mono);font-size:12.5px">${ME.github?"github.com/"+ME.github:""}</div><div class="btns"><a class="btn p" href="${ghUrl}" target="_blank" rel="noopener">Profili aç</a></div><div class="sec">Son projeler</div><div id="repos2" class="rgrid one">${ME.github?"Yükleniyor…":""}</div></div>`,[Math.max(24,W/2-230)+60,100,470]);
 html+=`<div id="icons">${grid([...items.projects,...items.about,items.gfolder])}</div>`;
 html+=`<div id="widgets">
- <div class="wg wm wprof" data-wopen="about"><div class="av">${ME.name.split(" ").map(x=>x[0]).join("")}</div><div><b>${ME.name}</b><div class="wr2">${ME.role}</div><div class="wl">${ME.location}</div></div><div class="wchips"><span>React</span><span>Node.js</span><span>.NET</span></div></div>
+ <div class="wg wm wprof" data-wopen="about"><div class="av">${ME.name.split(" ").map(x=>x[0]).join("")}</div><div><b>${ME.name}</b><div class="wr2">${ME.role}</div><div class="wl">${ME.location}</div></div><div class="wchips">${ME.chips.map(c=>`<span>${c}</span>`).join("")}</div></div>
  <div class="wrow"><div class="wg ws wcal"><div class="cd1"></div><div class="cd2"></div><div class="cd3"></div></div><div class="wg ws wclk"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="face"/>${Array.from({length:12},(_,i)=>`<line x1="50" y1="8" x2="50" y2="${i%3?12:16}" transform="rotate(${i*30} 50 50)" class="tk"/>`).join("")}<line id="hh" x1="50" y1="50" x2="50" y2="28" class="hh"/><line id="mh" x1="50" y1="50" x2="50" y2="17" class="mh"/><line id="sh2" x1="50" y1="56" x2="50" y2="13" class="sh"/><circle cx="50" cy="50" r="2.4" class="pin"/></svg><div class="wcl"><span class="dgt"></span></div></div></div>
  <div class="wg wm wgh" data-wopen="ghp"><div class="wgt">${svg('git')}<span>GitHub · son commit</span></div><b id="ghRepo">Yükleniyor…</b><p id="ghMsg"></p><div class="wl" id="ghAgo"></div></div>
 </div>`;
